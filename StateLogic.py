@@ -116,7 +116,7 @@ class Rules:
 
     @staticmethod
     def riddle_tower():
-        return (Has("Paper Mode") & Has("Tube Mode") & Has("Palace Key") &
+        return (Has("Tube Mode") & Has("Palace Key 1") &
                 Has("Bobbery") & Has("Boat Mode") & Has("Star Key") &
                 Has("Palace Key (Tower)", 8))
 
