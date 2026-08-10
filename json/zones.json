@@ -123,7 +123,8 @@
         "tags": [
             "Prologue",
             "Six",
-            "Chapter Edge"
+            "Chapter Edge",
+            "vanilla"
         ]
     },
     {
@@ -131,10 +132,8 @@
         "map": "gor_04",
         "bero": "hikousen_return",
         "target": "Glitzville Main Square - Blimp",
-        "region": "blimp",
-        "rules": {
-            "has": "Blimp Ticket"
-        },
+        "region": "blimp_pipe",
+        "rules": null,
         "tags": [
             "Prologue",
             "Three",
@@ -188,7 +187,7 @@
     {
         "name": "Rogueport Sewers East - House2",
         "map": "tik_01",
-        "bero": "w_dero2",
+        "bero": "w_bero2",
         "target": "Rogueport Sewers Fortune",
         "region": "sewer_east_fortune",
         "rules": null,
@@ -287,10 +286,8 @@
         "map": "tik_02",
         "bero": "w_bero",
         "target": "Rogueport Sewers Storage",
-        "region": "blooper",
-        "rules": {
-            "function": "ultra_boots"
-        },
+        "region": "blooper_house",
+        "rules": null,
         "tags": [
             "Prologue"
         ]
@@ -537,7 +534,8 @@
         "tags": [
             "Prologue",
             "One",
-            "Chapter Edge"
+            "Chapter Edge",
+            "Blue Pipe"
         ]
     },
     {
@@ -550,7 +548,8 @@
         "tags": [
             "Prologue",
             "Two",
-            "Chapter Edge"
+            "Chapter Edge",
+            "Blue Pipe"
         ]
     },
     {
@@ -609,7 +608,8 @@
         "tags": [
             "Prologue",
             "Five",
-            "Chapter Edge"
+            "Chapter Edge",
+            "Blue Pipe"
         ]
     },
     {
@@ -622,7 +622,8 @@
         "tags": [
             "Prologue",
             "Six",
-            "Chapter Edge"
+            "Chapter Edge",
+            "Blue Pipe"
         ]
     },
     {
@@ -959,7 +960,8 @@
         "tags": [
             "One",
             "Prologue",
-            "Chapter Edge"
+            "Chapter Edge",
+            "Blue Pipe"
         ]
     },
     {
@@ -1525,12 +1527,19 @@
         "bero": "w_bero_3",
         "target": "Hooktail's Castle Stair Switch Room Upper Level - East",
         "rules": {
-            "or": [
+            "and": [
                 {
-                    "has": "Koops"
+                    "has": "Castle Key 2"
                 },
                 {
-                    "has": "Bobbery"
+                        "or": [
+                            {
+                                "has": "Koops"
+                            },
+                            {
+                                "has": "Bobbery"
+                            }
+                        ]
                 }
             ]
         },
@@ -1616,7 +1625,7 @@
         "rules": {
             "and": [
                 {
-                    "has": "Castle Key 2"
+                    "has": "Castle Key 3"
                 },
                 {
                     "or": [
@@ -1696,7 +1705,7 @@
         "bero": "w_bero_5",
         "target": "Hooktail's Castle Hooktail's Room Exterior - East",
         "rules": {
-            "has": "Castle Key 3"
+            "has": "Castle Key 4"
         },
         "region": "hooktail_stair_central_upper",
         "tags": [
@@ -1913,7 +1922,8 @@
         "tags": [
             "Two",
             "Prologue",
-            "Chapter Edge"
+            "Chapter Edge",
+            "Blue Pipe"
         ]
     },
     {
@@ -2457,7 +2467,7 @@
     {
         "name": "Glitzville Main Square - Blimp",
         "map": "tou_01",
-        "bero": "null",
+        "bero": "_bero_2",
         "target": "Rogueport Blimp - Blimp",
         "rules": null,
         "region": "glitzville_main_square",
@@ -2551,16 +2561,7 @@
         "map": "tou_02",
         "bero": "n_bero_3",
         "target": "Glitzville Hall - Locker Side Entrance",
-        "rules": {
-            "or": [
-                {
-                    "can_reach_region": "Glitzville Arena Stands Bottom"
-                },
-                {
-                    "can_reach_region": "Glitzville Arena Stands Top"
-                }
-            ]
-        },
+        "rules": null,
         "region": "glitzville_lobby",
         "tags": [
             "Three"
@@ -2582,16 +2583,7 @@
         "map": "tou_02",
         "bero": "n_bero_4",
         "target": "Glitzville Hall - Champ Side Entrance",
-        "rules": {
-            "or": [
-                {
-                    "can_reach_region": "Glitzville Arena Stands Bottom"
-                },
-                {
-                    "can_reach_region": "Glitzville Arena Stands Top"
-                }
-            ]
-        },
+        "rules": null,
         "region": "glitzville_lobby",
         "tags": [
             "Three"
@@ -2763,6 +2755,28 @@
         "target": "Glitzville Hall - Arena Door",
         "rules": null,
         "region": "glitzville_arena",
+        "tags": [
+            "Three"
+        ]
+    },
+    {
+        "name": "Glitzville Arena - East",
+        "map": "tou_03",
+        "bero": "e_bero",
+        "target": "Glitzville Hall - Arena Back Door",
+        "rules": null,
+        "region": "glitzville_arena",
+        "tags": [
+            "Three"
+        ]
+    },
+    {
+        "name": "Glitzville Hall - Arena Back Door",
+        "map": "tou_04",
+        "bero": "n_bero_1",
+        "target": "Glitzville Arena - East",
+        "rules": {"never": true},
+        "region": "glitzville_hall",
         "tags": [
             "Three"
         ]
@@ -2999,10 +3013,8 @@
         "map": "gra_03",
         "bero": "e_bero",
         "target": "Twilight Trail Fallen Tree - Pipe",
-        "rules": {
-            "has": "Paper Mode"
-        },
-        "region": "twilight_trail_wood_one",
+        "rules": null,
+        "region": "twilight_trail_wood_one_south",
         "tags": [
             "Four"
         ]
@@ -3043,10 +3055,8 @@
         "map": "gra_03",
         "bero": "w_bero",
         "target": "Twilight Trail Dark Woods Second Room - East",
-        "rules": {
-            "has": "Paper Mode"
-        },
-        "region": "twilight_trail_wood_one",
+        "rules": null,
+        "region": "twilight_trail_wood_one_north",
         "tags": [
             "Four"
         ]
@@ -3336,7 +3346,9 @@
         "map": "jin_00",
         "bero": "w_bero",
         "target": "Twilight Trail Steeple Exterior - North",
-        "rules": null,
+        "rules": {
+            "can_reach_region": "Creepy Steeple Boo Chest Room"
+        },
         "region": "steeple_main",
         "tags": [
             "Four",
@@ -4217,10 +4229,21 @@
         "name": "Pirate's Grotto Cortez's Hoard - West",
         "map": "muj_12",
         "bero": "w_bero",
-        "target": "One Way",
+        "target": "Pirate's Grotto Cortez's Ship Hall - East",
         "src_region": "grotto_cortez_hall",
         "rules": null,
         "region": "grotto_cortez_hoard",
+        "tags": [
+            "Five"
+        ]
+    },
+    {
+        "name": "Pirate's Grotto Cortez's Ship Hall - East",
+        "map": "muj_11",
+        "bero": "e_bero",
+        "target": "Pirate's Grotto Cortez's Hoard - West",
+        "rules": null,
+        "region": "grotto_cortez_hall",
         "tags": [
             "Five"
         ]
@@ -4345,7 +4368,8 @@
         "tags": [
             "Six",
             "Prologue",
-            "Chapter Edge"
+            "Chapter Edge",
+            "vanilla"
         ]
     },
     {
@@ -4356,7 +4380,8 @@
         "rules": null,
         "region": "riverside_drawbridge",
         "tags": [
-            "Six"
+            "Six",
+            "vanilla"
         ]
     },
     {
@@ -4367,7 +4392,8 @@
         "rules": null,
         "region": "express_front_car",
         "tags": [
-            "Six"
+            "Six",
+            "vanilla"
         ]
     },
     {
@@ -4620,7 +4646,8 @@
         },
         "region": "poshley_station",
         "tags": [
-            "Six"
+            "Six",
+            "vanilla"
         ]
     },
     {
@@ -4631,7 +4658,8 @@
         "rules": null,
         "region": "express_front_car",
         "tags": [
-            "Six"
+            "Six",
+            "vanilla"
         ]
     },
     {
@@ -5017,7 +5045,7 @@
         "bero": "e_bero",
         "target": "Moon Fortress View - West",
         "rules": null,
-        "region": "moon_fortress_view",
+        "region": "moon_east_two",
         "tags": [
             "Seven"
         ]
@@ -5569,7 +5597,8 @@
         "tags": [
             "Five",
             "Prologue",
-            "Chapter Edge"
+            "Chapter Edge",
+            "Blue Pipe"
         ]
     },
     {
@@ -5591,7 +5620,8 @@
         "tags": [
             "Six",
             "Prologue",
-            "Chapter Edge"
+            "Chapter Edge",
+            "Blue Pipe"
         ]
     },
     {

@@ -597,7 +597,7 @@
       "rogueport_westside",
       "chapter_3",
       "star_piece",
-      "blimp"
+      "blimp_pipe"
     ]
   },
   {
@@ -2616,7 +2616,7 @@
     "tags": [
       "great_tree",
       "chapter_2",
-      "tree_boots"
+      "tree_trunk"
     ]
   },
   {
@@ -3648,7 +3648,7 @@
     "tags": [
       "twilight_trail",
       "chapter_4",
-      "twilight_trail_wood_one"
+      "twilight_trail_wood_one_south"
     ]
   },
   {
@@ -3662,7 +3662,7 @@
     "tags": [
       "twilight_trail",
       "chapter_4",
-      "twilight_trail_wood_one"
+      "twilight_trail_wood_one_north"
     ]
   },
   {

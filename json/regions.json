@@ -30,6 +30,11 @@
         "chapter": "Prologue"
     },
     {
+        "name": "Rogueport Blimp Pipe Area",
+        "tag": "blimp_pipe",
+        "chapter": "Prologue"
+    },
+    {
         "name": "Rogueport Sewers Town",
         "tag": "sewer_town",
         "chapter": "Prologue"
@@ -77,6 +82,11 @@
     {
         "name": "Rogueport Sewers Blooper Pipe",
         "tag": "blooper_pipe",
+        "chapter": "Prologue"
+    },
+    {
+        "name": "Rogueport Sewers Blooper House",
+        "tag": "blooper_house",
         "chapter": "Prologue"
     },
     {
@@ -690,8 +700,13 @@
         "chapter": "Four"
     },
     {
-        "name": "Twilight Trail Dark Woods First Room",
-        "tag": "twilight_trail_wood_one",
+        "name": "Twilight Trail Dark Woods First Room South",
+        "tag": "twilight_trail_wood_one_south",
+        "chapter": "Four"
+    },
+    {
+        "name": "Twilight Trail Dark Woods First Room North",
+        "tag": "twilight_trail_wood_one_north",
         "chapter": "Four"
     },
     {

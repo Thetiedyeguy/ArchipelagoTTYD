@@ -28,6 +28,16 @@
   "Great Tree Red Key Room: Mushroom": {
     "can_reach": "Great Tree Entrance: Emerald Star"
   },
+  "Great Tree Middle Duplex: Shine Sprite": {
+    "and": [
+      {
+        "has": "Plane Mode"
+      },
+      {
+        "has": "Flurrie"
+      }
+    ]
+  },
   "Creepy Steeple Main Hall: Steeple Key": {
     "or": [
       {
@@ -41,11 +51,14 @@
   "Creepy Steeple Main Hall: Lucky Start": {
     "function": "super_hammer"
   },
+  "Creepy Steeple Under Statue: Flower Saver" : {
+    "has": "Flurrie"
+  },
+  "Creepy Steeple North Hall: Golden Leaf" : {
+    "has": "Paper Mode"
+  },
   "Creepy Steeple Upper Room: Ruby Star": {
     "and": [
-      {
-        "has": "Steeple Key"
-      },
       {
         "has": "The Letter \"p\""
       },
@@ -158,6 +171,13 @@
   "Excess Express Locomotive: Star Piece": {
     "function": "super_boots"
   },
+  "Excess Express Locomotive: Autograph": {
+    "and": [
+      {
+        "can_reach": "Excess Express Middle Passenger Car: Galley Pot"
+      }
+    ]
+  },
   "Excess Express Middle Passenger Car: Star Piece": {
     "function": "super_boots"
   },
@@ -268,6 +288,16 @@
       }
     ]
   },
+  "Glitzville Arena: Gold Star": {
+    "and": [
+      {
+        "can_reach_region": "Glitzville Promoter's Office Vent"
+      },
+      {
+        "can_reach_region": "Glitzville Promoter's Office"
+      }
+    ]
+  },
   "Great Tree Entrance: Puni Orb": {
     "has": "Red Key"
   },
@@ -374,7 +404,7 @@
     "has": "Paper Mode"
   },
   "Hooktail's Castle Life Shroom Room: Life Shroom": {
-    "has": "Paper Mode"
+    "has": "Koops"
   },
   "Hooktail's Castle Plane Rafters Room: Star Piece": {
     "and": [
@@ -504,6 +534,9 @@
       }
     ]
   },
+  "Riddle Tower Floor 2 NE: Palace Key (Tower)": {
+    "has": "Bobbery"
+  },
   "Riddle Tower Floor 2 SE: Palace Key (Tower)": {
     "has": "Vivian"
   },
@@ -585,17 +618,7 @@
     ]
   },
   "Pirate's Grotto Parabuzzy Room: Star Piece": {
-    "and": [
-      {
-        "has": "Yoshi"
-      },
-      {
-        "has": "Grotto Key"
-      },
-      {
-        "function": "super_boots"
-      }
-    ]
+    "function": "super_boots"
   },
   "Pirate's Grotto Chest Boat: Black Key (Boat)": {
     "and": [
@@ -708,6 +731,36 @@
     "or": [
       {
         "has": "Bobbery"
+      },
+      {
+        "has": "Koops"
+      }
+    ]
+  },
+  "Palace of Shadow Far Backroom 1: Life Shroom":{
+    "or":[
+      {
+        "has": "Koops"
+      },
+      {
+        "function": "ultra_boots"
+      }
+    ]
+  },
+  "Palace of Shadow Far Backroom 2: Life Shroom":{
+    "or":[
+      {
+        "can_reach_region": "Palace of Shadow Far Backroom 1"
+      },
+      {
+        "function": "tube_curse"
+      }
+    ]
+  },
+  "Palace of Shadow Far Backroom 2: Palace Key": {
+    "or":[
+      {
+        "has": "Yoshi"
       },
       {
         "has": "Koops"
@@ -928,12 +981,6 @@
         "function": "tube_curse"
       }
     ]
-  },
-  "Twilight Trail Dark Woods First Room: 10 Coins": {
-    "function": "tube_curse"
-  },
-  "Twilight Trail Dark Woods First Room: Earth Quake": {
-    "function": "tube_curse"
   },
   "Twilight Trail Dark Woods Third Room: Shine Sprite": {
     "and": [

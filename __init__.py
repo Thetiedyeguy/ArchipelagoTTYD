@@ -15,7 +15,8 @@ from .Locations import all_locations, location_table, location_id_to_name, TTYDL
 from .Options import Piecesanity, TTYDOptions, YoshiColor, StartingPartner, PitItems, LimitChapterEight, Goal, \
     DazzleRewards, StarShuffle, EnemyRandomizer, Keysanity, Shopsanity
 from .Items import TTYDItem, itemList, item_table, ItemData, items_by_id
-from .Regions import create_regions, connect_regions, get_regions_dict, register_indirect_connections
+from .Regions import create_regions, connect_regions, get_regions_dict, register_indirect_connections, \
+    get_zone_dict_from_json, ERGroup
 from .Rom import TTYDProcedurePatch, write_files
 from .Rules import set_rules, get_tattle_rules_dict, set_tattle_rules, get_random_enemy_tattle_rules_dict
 from worlds.LauncherComponents import Component, SuffixIdentifier, Type, components, launch_subprocess
@@ -80,7 +81,7 @@ class TTYDWorld(World):
     """
     game = "Paper Mario: The Thousand-Year Door"
     web = TTYDWebWorld()
-    explicit_indirect_conditions = False
+    explicit_indirect_conditions = True
 
     options_dataclass = TTYDOptions
     options: TTYDOptions
@@ -277,6 +278,62 @@ class TTYDWorld(World):
                 self.limited_chapter_locations[i][chapter_keysanity_tags[i]].update(locations)
         if self.options.tattlesanity:
             self.limit_tattle_locations()
+
+    def connect_entrances(self) -> None:
+        if not self.options.loading_zone_shuffle:
+            return
+
+        from entrance_rando import randomize_entrances
+
+        zones = get_zone_dict_from_json()
+
+        # Separate exits and ER targets by group so that ONE_WAY zones can be
+        # randomized with coupled=False. can_connect_to rejects same-name pairs
+        # when coupled=True, but ONE_WAY exit and target share the same name by
+        # design, so running them coupled would always deadlock on the last pair.
+        all_targets = [e for region in self.multiworld.get_regions(self.player)
+                       for e in region.entrances if not e.parent_region]
+        all_exits   = [ex for region in self.multiworld.get_regions(self.player)
+                       for ex in region.exits if not ex.connected_region]
+
+        one_way_targets = sorted([e  for e  in all_targets if e.randomization_group  == ERGroup.ONE_WAY], key=lambda x: x.name)
+        one_way_exits   = sorted([ex for ex in all_exits   if ex.randomization_group == ERGroup.ONE_WAY], key=lambda x: x.name)
+        two_way_targets = sorted([e  for e  in all_targets if e.randomization_group  != ERGroup.ONE_WAY], key=lambda x: x.name)
+        two_way_exits   = sorted([ex for ex in all_exits   if ex.randomization_group != ERGroup.ONE_WAY], key=lambda x: x.name)
+
+        two_way_lookup = {
+            ERGroup.GENERIC:          [ERGroup.GENERIC],
+            ERGroup.DUNGEON_ENTRANCE: [ERGroup.DUNGEON_EXIT],
+            ERGroup.DUNGEON_EXIT:     [ERGroup.DUNGEON_ENTRANCE],
+        }
+        one_way_lookup = {
+            ERGroup.ONE_WAY: [ERGroup.ONE_WAY],
+        }
+
+        er_two_way = randomize_entrances(self, coupled=True,  target_group_lookup=two_way_lookup,
+                                         er_targets=two_way_targets, exits=two_way_exits)
+        er_one_way = randomize_entrances(self, coupled=False, target_group_lookup=one_way_lookup,
+                                         er_targets=one_way_targets, exits=one_way_exits)
+
+        for exit_name, target_name in er_two_way.pairings + er_one_way.pairings:
+            if exit_name not in zones or target_name not in zones:
+                continue
+            exit_zone = zones[exit_name]
+            target_zone = zones[target_name]
+            if exit_zone.get("target") == "One Way":
+                # One-way: the zone's own (map, bero) is the vanilla landing spot
+                self.warp_table[(exit_zone["map"], exit_zone["bero"])] = (
+                    target_zone["map"], target_zone["bero"]
+                )
+            else:
+                # Two-way: key is the vanilla destination zone's (map, bero)
+                vanilla_dest_name = exit_zone.get("target")
+                if not vanilla_dest_name or vanilla_dest_name not in zones:
+                    continue
+                vanilla_dest = zones[vanilla_dest_name]
+                self.warp_table[(vanilla_dest["map"], vanilla_dest["bero"])] = (
+                    target_zone["map"], target_zone["bero"]
+                )
 
     def limit_tattle_locations(self) -> None:
         # Existing pit-exclusive logic unchanged

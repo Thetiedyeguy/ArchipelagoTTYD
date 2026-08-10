@@ -789,8 +789,7 @@ item_prices = {
     77772049: 1,  # Dried Shroom
     77772051: 10,  # Earth Quake
     77772052: 30,  # Elevator Key (Station)
-    77772053: 30,  # Elevator Key 1
-    77772054: 30,  # Elevator Key 2
+    77772053: 30,  # Progressive Elevator Key
     77772055: 30,  # Emerald Star
     77772056: 80,  # Feeling Fine - 80 buy price
     77772057: 80,  # Feeling Fine P - 80 buy price
@@ -1116,7 +1115,7 @@ limited_tag_items = {
     "riverside": ["Elevator Key (Station)", "Station Key 1", "Station Key 2"],
     "poshley_heights": [],
     "fahr_outpost": ["Goldbob Guide"],
-    "xnaut_fortress": ["Elevator Key 1", "Elevator Key 2", "Cog", "Card Key 1", "Card Key 2", "Card Key 3", "Card Key 4"],
+    "xnaut_fortress": ["Progressive Elevator Key", "Cog", "Card Key 1", "Card Key 2", "Card Key 3", "Card Key 4"],
     "palace": [],
     "riddle_tower": []
 }
@@ -1170,7 +1169,7 @@ chapter_keys = {
     4: ["Steeple Key", "Black Key (Tube)", "Shop Key"],
     5: ["Black Key (Boat)", "Grotto Key"],
     6: ["Elevator Key (Station)", "Station Key 2", "Station Key 1"],
-    7: [ "Card Key 4", "Card Key 3", "Card Key 2", "Card Key 1", "Elevator Key 2", "Elevator Key 1"],
+    7: ["Card Key 4", "Card Key 3", "Card Key 2", "Card Key 1", "Progressive Elevator Key"],
     8: ["Star Key", "Palace Key (Tower)", "Palace Key 1", "Palace Key 2", "Palace Key 3"],
 }
 
