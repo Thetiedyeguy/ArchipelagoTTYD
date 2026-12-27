@@ -406,11 +406,18 @@
     "frequency": 1
   },
   {
-    "item_name": "Progressive Elevator Key",
+    "item_name": "Elevator Key 1",
     "id": 77772053,
     "progression": "progression",
     "rom_id": 27,
-    "frequency": 2
+    "frequency": 1
+  },
+  {
+    "item_name": "Elevator Key 2",
+    "id": 77772054,
+    "progression": "progression",
+    "rom_id": 27,
+    "frequency": 1
   },
   {
     "item_name": "Emerald Star",

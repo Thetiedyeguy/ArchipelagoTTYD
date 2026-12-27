@@ -218,18 +218,18 @@ def get_region_connections_dict(world: "TTYDWorld") -> dict[tuple[str, str], typ
         ("Excess Express Storage Car West", "Excess Express Storage Car"):  True_(),
 
         # --- X-Naut Fortress elevators ---
-        # Progressive Elevator Key 1 covers floors G/B1/B2; key 2 (count 2) covers B2/B3/B4
-        ("X-Naut Fortress Hall Ground Floor", "X-Naut Fortress Hall Sublevel One"):    Has("Progressive Elevator Key", 1),
-        ("X-Naut Fortress Hall Sublevel One", "X-Naut Fortress Hall Ground Floor"):    Has("Progressive Elevator Key", 1),
-        ("X-Naut Fortress Hall Ground Floor", "X-Naut Fortress Hall Sublevel Two"):    Has("Progressive Elevator Key", 1),
-        ("X-Naut Fortress Hall Sublevel One", "X-Naut Fortress Hall Sublevel Two"):    Has("Progressive Elevator Key", 1),
-        ("X-Naut Fortress Hall Sublevel Two", "X-Naut Fortress Hall Sublevel One"):    Has("Progressive Elevator Key", 1),
-        ("X-Naut Fortress Hall Sublevel Two", "X-Naut Fortress Hall Sublevel Three"):  Has("Progressive Elevator Key", 2),
-        ("X-Naut Fortress Hall Sublevel Three", "X-Naut Fortress Hall Sublevel Two"):  Has("Progressive Elevator Key", 2),
-        ("X-Naut Fortress Hall Sublevel Two", "X-Naut Fortress Hall Sublevel Four"):   Has("Progressive Elevator Key", 2),
-        ("X-Naut Fortress Hall Sublevel Four", "X-Naut Fortress Hall Sublevel Two"):   Has("Progressive Elevator Key", 2),
-        ("X-Naut Fortress Hall Sublevel Three", "X-Naut Fortress Hall Sublevel Four"): Has("Progressive Elevator Key", 2),
-        ("X-Naut Fortress Hall Sublevel Four", "X-Naut Fortress Hall Sublevel Three"): Has("Progressive Elevator Key", 2),
+        # Elevator Key 1 covers floors G/B1/B2; Elevator Key 2 covers B2/B3/B4
+        ("X-Naut Fortress Hall Ground Floor", "X-Naut Fortress Hall Sublevel One"):    Has("Elevator Key 1"),
+        ("X-Naut Fortress Hall Sublevel One", "X-Naut Fortress Hall Ground Floor"):    Has("Elevator Key 1"),
+        ("X-Naut Fortress Hall Ground Floor", "X-Naut Fortress Hall Sublevel Two"):    Has("Elevator Key 1"),
+        ("X-Naut Fortress Hall Sublevel One", "X-Naut Fortress Hall Sublevel Two"):    Has("Elevator Key 1"),
+        ("X-Naut Fortress Hall Sublevel Two", "X-Naut Fortress Hall Sublevel One"):    Has("Elevator Key 1"),
+        ("X-Naut Fortress Hall Sublevel Two", "X-Naut Fortress Hall Sublevel Three"):  Has("Elevator Key 2"),
+        ("X-Naut Fortress Hall Sublevel Three", "X-Naut Fortress Hall Sublevel Two"):  Has("Elevator Key 2"),
+        ("X-Naut Fortress Hall Sublevel Two", "X-Naut Fortress Hall Sublevel Four"):   Has("Elevator Key 2"),
+        ("X-Naut Fortress Hall Sublevel Four", "X-Naut Fortress Hall Sublevel Two"):   Has("Elevator Key 2"),
+        ("X-Naut Fortress Hall Sublevel Three", "X-Naut Fortress Hall Sublevel Four"): Has("Elevator Key 2"),
+        ("X-Naut Fortress Hall Sublevel Four", "X-Naut Fortress Hall Sublevel Three"): Has("Elevator Key 2"),
 
         # --- Palace of Shadow ---
         # Each Far Hallway has a post Riddle Tower variant
