@@ -34,10 +34,10 @@ BERO = 0x8041e5a8
 SHOP_POINTER = 0x8041EB60
 SHOP_ITEM_OFFSET = 0x2F
 SHOP_ITEM_PURCHASED = 0xD7
-WARP_REQUESTED         = 0x8000325B  # APSettings+0x3B
-WARP_MAP               = 0x8000325C  # APSettings+0x3C  char[8]
-WARP_BERO              = 0x80003264  # APSettings+0x44  char[32]
-FAST_TRAVEL_UNLOCKED   = 0x80003284  # APSettings+0x64  uint32_t bitmask
+WARP_REQUESTED         = 0x80003292  # APSettings+0x72
+WARP_MAP               = 0x80003293  # APSettings+0x73  char[8]
+WARP_BERO              = 0x8000329B  # APSettings+0x7B  char[32]
+FAST_TRAVEL_UNLOCKED   = 0x800032BC  # APSettings+0x9C  uint32_t bitmask
 
 # Bit index → (map, bero) for each journal fast-travel destination.
 # Bit 0 is the Rogueport fallback; bits 1-22 follow getFastTravelBit() in customWarp.h.
